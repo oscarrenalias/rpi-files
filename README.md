@@ -1,6 +1,6 @@
-# Raspberry Pi 5 Configurations
+# Raspberry Pi Configurations
 
-This repository contains configuration files, scripts, and tweaks for my Raspberry Pi 5 devices. These files are purely personal and will possibly not be of use to anynody else, but feel free to look around.
+This repository contains configuration files, scripts, and tweaks for my Raspberry Pi devices. These files are purely personal and will possibly not be of use to anynody else, but feel free to look around.
 
 ## Folders
 
