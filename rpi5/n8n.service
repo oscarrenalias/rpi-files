@@ -1,0 +1,18 @@
+[Unit]
+Description=n8n Workflow Automation
+After=docker.service
+Requires=docker.service
+
+[Service]
+TimeoutStartSec=0
+Restart=always
+RestartSec=3
+ExecStartPre=/usr/bin/docker volume create n8n_data
+ExecStartPre=-/usr/bin/docker stop n8n
+ExecStartPre=-/usr/bin/docker rm n8n
+ExecStart=/usr/bin/docker run --name n8n -e N8N_SECURE_COOKIE=false -p 5678:5678 -v n8n_data:/home/node/.n8n docker.n8n.io/n8nio/n8n
+ExecStop=/usr/bin/docker stop n8n
+ExecStopPost=/usr/bin/docker rm -f n8n
+
+[Install]
+WantedBy=multi-user.target
