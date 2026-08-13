@@ -1,0 +1,38 @@
+[Unit]
+Description=AceStream HTTP Proxy (AMD64 emulated on ARM64)
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# Register AMD64 emulation.
+ExecStartPre=-/usr/bin/docker run --privileged --rm tonistiigi/binfmt --install amd64
+
+# Remove an old/stale container if present.
+ExecStartPre=-/usr/bin/docker rm -f acestream
+
+# Run in foreground so systemd supervises the actual container.
+ExecStart=/usr/bin/docker run \
+    --rm \
+    --platform linux/amd64 \
+    --name acestream \
+    -p 6878:6878 \
+    -e ALLOW_REMOTE_ACCESS=yes \
+    ghcr.io/martinbjeldbak/acestream-http-proxy:latest
+
+ExecStop=/usr/bin/docker stop -t 15 acestream
+
+Restart=on-failure
+RestartSec=10
+
+# Avoid a rapid crash/restart loop.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+TimeoutStartSec=0
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
